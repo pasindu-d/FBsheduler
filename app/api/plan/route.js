@@ -31,7 +31,7 @@ export async function GET(request) {
   }
 
   try {
-    const plan = await buildPlan();
+    const plan = await buildPlan({ fresh: true });
     return Response.json({ page, pageError, tokenCheck, serviceAccount: serviceAccountEmail(), ...plan });
   } catch (e) {
     return Response.json({ page, pageError, tokenCheck, serviceAccount: serviceAccountEmail(), error: e.message }, { status: 500 });
