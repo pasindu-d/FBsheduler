@@ -1,6 +1,6 @@
 import { checkPassword, missingConfig } from '@/lib/config';
 import { buildPlan } from '@/lib/scheduler';
-import { getPageInfo } from '@/lib/facebook';
+import { getPageInfo, checkToken } from '@/lib/facebook';
 import { serviceAccountEmail } from '@/lib/drive';
 
 export const dynamic = 'force-dynamic';
@@ -23,10 +23,17 @@ export async function GET(request) {
     pageError = e.message;
   }
 
+  let tokenCheck = null;
+  try {
+    tokenCheck = await checkToken();
+  } catch (e) {
+    tokenCheck = { error: e.message };
+  }
+
   try {
     const plan = await buildPlan();
-    return Response.json({ page, pageError, serviceAccount: serviceAccountEmail(), ...plan });
+    return Response.json({ page, pageError, tokenCheck, serviceAccount: serviceAccountEmail(), ...plan });
   } catch (e) {
-    return Response.json({ page, pageError, serviceAccount: serviceAccountEmail(), error: e.message }, { status: 500 });
+    return Response.json({ page, pageError, tokenCheck, serviceAccount: serviceAccountEmail(), error: e.message }, { status: 500 });
   }
 }
