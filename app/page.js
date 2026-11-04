@@ -155,6 +155,13 @@ export default function Home() {
         </div>
       )}
 
+      {data?.scheduledWarning && (
+        <div className="alert info">
+          {data.scheduledWarning} Click “Schedule” only once per sheet, and check Meta Business Suite → Planner
+          before scheduling again.
+        </div>
+      )}
+
       <section className="card">
         <div className="facts">
           <div className="fact">
