@@ -142,9 +142,16 @@ export default function Home() {
           Facebook isn&apos;t connected: {data.pageError}. Check FB_PAGE_ID and FB_PAGE_TOKEN.
         </div>
       )}
-      {error && /Drive error (403|404)/.test(error) && data?.serviceAccount && (
+      {error && /Drive error (400|403|404)/.test(error) && (
         <div className="alert info">
-          Share your Drive folder with <strong>{data.serviceAccount}</strong> (Viewer is enough), then refresh.
+          {data?.serviceAccount ? (
+            <>Share your Drive folder with <strong>{data.serviceAccount}</strong> (Viewer is enough), then refresh.</>
+          ) : (
+            <>
+              Check that the Drive folder is shared as <strong>Anyone with the link → Viewer</strong>, that
+              DRIVE_FOLDER_ID is right, and that the Google Drive API is enabled for your API key&apos;s project.
+            </>
+          )}
         </div>
       )}
 
