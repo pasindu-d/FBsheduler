@@ -218,6 +218,20 @@ export default function Home() {
         )}
       </section>
 
+      {data?.tokenCheck && (
+        <details className="card" open={data.tokenCheck.type !== 'Page token (correct)'}>
+          <summary style={{ cursor: 'pointer', fontWeight: 600 }}>
+            Facebook token check:{' '}
+            <span style={{ color: data.tokenCheck.type === 'Page token (correct)' ? 'var(--sage-deep)' : 'var(--rose)' }}>
+              {data.tokenCheck.type || 'problem'}
+            </span>
+          </summary>
+          <pre style={{ whiteSpace: 'pre-wrap', fontSize: 13, marginTop: 12 }}>
+            {JSON.stringify(data.tokenCheck, null, 2)}
+          </pre>
+        </details>
+      )}
+
       {data?.posts?.length > 0 && (
         <>
           <div className="filters">
